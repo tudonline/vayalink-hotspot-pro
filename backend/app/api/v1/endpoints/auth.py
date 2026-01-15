@@ -33,12 +33,16 @@ async def login_access_token(
         "token_type": "bearer"
     }
 
+from app.models.tenant import Tenant
+import secrets
+
 @router.post("/signup", response_model=UserSchema)
 async def create_user(
     *,
     db: AsyncSession = Depends(get_db),
     user_in: UserCreate
 ) -> Any:
+    # 1. Check if user exists
     result = await db.execute(select(User).where(User.email == user_in.email))
     user = result.scalars().first()
     if user:
@@ -47,12 +51,23 @@ async def create_user(
             detail="The user with this username already exists in the system.",
         )
     
+    # 2. Create a Tenant for this user
+    # Generate a unique subdomain or use a placeholder
+    tenant_name = f"{user_in.full_name or 'User'}'s Organization"
+    # Simple slugify for subdomain
+    subdomain = f"{user_in.email.split('@')[0]}-{secrets.token_hex(4)}"
+    
+    tenant = Tenant(name=tenant_name, subdomain=subdomain)
+    db.add(tenant)
+    await db.flush() # Get ID
+    
+    # 3. Create User linked to Tenant
     user = User(
         email=user_in.email,
         hashed_password=security.get_password_hash(user_in.password),
         full_name=user_in.full_name,
         is_superuser=user_in.is_superuser,
-        tenant_id=user_in.tenant_id
+        tenant_id=tenant.id # Critical validation fix
     )
     db.add(user)
     await db.commit()

@@ -5,7 +5,7 @@ from typing import Optional
 class RouterBase(BaseModel):
     name: str
     location: Optional[str] = None
-    ip_address: str # Keeping as string to avoid Pydantic val issues for now, or use IPvAnyAddress
+    ip_address: IPvAnyAddress
     vpn_public_key: Optional[str] = None
 
 class RouterCreate(RouterBase):

@@ -1,0 +1,6 @@
+Action,FastAPI Logic,RADIUS Table Impact
+Create Plan,Insert into plans and radgroupreply.,radgroupreply stores speed attributes.
+Generate Voucher,Insert into vouchers and radcheck.,radcheck stores the voucher code and a dummy password.
+Activate Voucher,Update vouchers.status. Link in radusergroup.,radusergroup maps the code to the Plan's Group.
+Add Router,Insert into routers and nas.,nas permits the router IP to talk to RADIUS.
+Check Usage,Query radacct for username.,Calculate total bytes used by the voucher.
