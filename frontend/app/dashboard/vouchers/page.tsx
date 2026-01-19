@@ -33,30 +33,42 @@ import { Badge } from "@/components/ui/badge";
 import { Plus, Ticket, Loader2 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
+interface Plan {
+    id: string;
+    name: string;
+}
+
 interface Voucher {
     id: string;
     code: string;
     data_limit_mb: number;
     time_limit_minutes: number;
     is_active: number;
+    plan_id?: string;
+    device_limit: number;
 }
 
 export default function VouchersPage() {
     const [vouchers, setVouchers] = useState<Voucher[]>([]);
+    const [plans, setPlans] = useState<Plan[]>([]);
     const [loading, setLoading] = useState(true);
     const [open, setOpen] = useState(false);
 
     // Form State
     const [count, setCount] = useState("1");
+    const [planId, setPlanId] = useState("custom");
     const [dataLimit, setDataLimit] = useState("1024");
     const [timeLimit, setTimeLimit] = useState("60");
-    const [profile, setProfile] = useState("custom");
     const [submitting, setSubmitting] = useState(false);
 
-    const loadVouchers = async () => {
+    const loadData = async () => {
         try {
-            const data = await fetchAPI("/vouchers/");
-            setVouchers(data);
+            const [vouchersData, plansData] = await Promise.all([
+                fetchAPI("/vouchers/"),
+                fetchAPI("/plans/")
+            ]);
+            setVouchers(vouchersData);
+            setPlans(plansData);
         } catch (error) {
             console.error(error);
         } finally {
@@ -65,31 +77,43 @@ export default function VouchersPage() {
     };
 
     useEffect(() => {
-        loadVouchers();
+        loadData();
     }, []);
 
     const handleGenerate = async (e: React.FormEvent) => {
         e.preventDefault();
         setSubmitting(true);
         try {
+            const body: any = {
+                count: parseInt(count),
+                speed_limit_down: 4096, // Default 4M
+                speed_limit_up: 2048,
+            };
+
+            if (planId !== "custom") {
+                body.plan_id = planId;
+            } else {
+                body.data_limit_mb = parseInt(dataLimit);
+                body.time_limit_minutes = parseInt(timeLimit);
+            }
+
             await fetchAPI("/vouchers/", {
                 method: "POST",
-                body: JSON.stringify({
-                    count: parseInt(count),
-                    data_limit_mb: parseInt(dataLimit),
-                    time_limit_minutes: parseInt(timeLimit),
-                    speed_limit_down: 1024, // Default 1M
-                    speed_limit_up: 512,
-                }),
+                body: JSON.stringify(body),
             });
             setOpen(false);
-            loadVouchers();
+            loadData();
         } catch (error) {
             console.error(error);
             alert("Failed to generate vouchers");
         } finally {
             setSubmitting(false);
         }
+    };
+
+    const getPlanName = (id?: string) => {
+        if (!id) return "Custom";
+        return plans.find(p => p.id === id)?.name || "Unknown Plan";
     };
 
     return (
@@ -112,19 +136,16 @@ export default function VouchersPage() {
                         <form onSubmit={handleGenerate}>
                             <div className="grid gap-4 py-4">
                                 <div className="grid grid-cols-4 items-center gap-4">
-                                    <Label className="text-right">Profile</Label>
-                                    <Select value={profile} onValueChange={(v) => {
-                                        setProfile(v);
-                                        if (v === "1gb_1h") { setDataLimit("1024"); setTimeLimit("60"); }
-                                        if (v === "unlimited_1d") { setDataLimit("0"); setTimeLimit("1440"); }
-                                    }}>
+                                    <Label className="text-right">Voucher Type</Label>
+                                    <Select value={planId} onValueChange={setPlanId}>
                                         <SelectTrigger className="col-span-3">
-                                            <SelectValue placeholder="Select a preset" />
+                                            <SelectValue placeholder="Select a plan or custom" />
                                         </SelectTrigger>
                                         <SelectContent>
-                                            <SelectItem value="custom">Custom</SelectItem>
-                                            <SelectItem value="1gb_1h">1GB / 1 Hour</SelectItem>
-                                            <SelectItem value="unlimited_1d">Unlimited / 24 Hours</SelectItem>
+                                            <SelectItem value="custom">Custom (Legacy)</SelectItem>
+                                            {plans.map(p => (
+                                                <SelectItem key={p.id} value={p.id}>{p.name}</SelectItem>
+                                            ))}
                                         </SelectContent>
                                     </Select>
                                 </div>
@@ -143,32 +164,34 @@ export default function VouchersPage() {
                                         required
                                     />
                                 </div>
-                                <div className="grid grid-cols-4 items-center gap-4">
-                                    <Label htmlFor="data" className="text-right">
-                                        Data (MB)
-                                    </Label>
-                                    <Input
-                                        id="data"
-                                        type="number"
-                                        value={dataLimit}
-                                        onChange={(e) => setDataLimit(e.target.value)}
-                                        className="col-span-3"
-                                        disabled={profile !== "custom"}
-                                    />
-                                </div>
-                                <div className="grid grid-cols-4 items-center gap-4">
-                                    <Label htmlFor="time" className="text-right">
-                                        Time (Min)
-                                    </Label>
-                                    <Input
-                                        id="time"
-                                        type="number"
-                                        value={timeLimit}
-                                        onChange={(e) => setTimeLimit(e.target.value)}
-                                        className="col-span-3"
-                                        disabled={profile !== "custom"}
-                                    />
-                                </div>
+                                {planId === "custom" && (
+                                    <>
+                                        <div className="grid grid-cols-4 items-center gap-4">
+                                            <Label htmlFor="data" className="text-right">
+                                                Data (MB)
+                                            </Label>
+                                            <Input
+                                                id="data"
+                                                type="number"
+                                                value={dataLimit}
+                                                onChange={(e) => setDataLimit(e.target.value)}
+                                                className="col-span-3"
+                                            />
+                                        </div>
+                                        <div className="grid grid-cols-4 items-center gap-4">
+                                            <Label htmlFor="time" className="text-right">
+                                                Time (Min)
+                                            </Label>
+                                            <Input
+                                                id="time"
+                                                type="number"
+                                                value={timeLimit}
+                                                onChange={(e) => setTimeLimit(e.target.value)}
+                                                className="col-span-3"
+                                            />
+                                        </div>
+                                    </>
+                                )}
                             </div>
                             <DialogFooter>
                                 <Button type="submit" disabled={submitting}>
@@ -190,21 +213,22 @@ export default function VouchersPage() {
                         <TableHeader>
                             <TableRow>
                                 <TableHead>Code</TableHead>
-                                <TableHead>Data Limit</TableHead>
-                                <TableHead>Time Limit</TableHead>
+                                <TableHead>Plan / Type</TableHead>
+                                <TableHead>Devices</TableHead>
+                                <TableHead>Validity</TableHead>
                                 <TableHead className="text-right">Status</TableHead>
                             </TableRow>
                         </TableHeader>
                         <TableBody>
                             {loading ? (
                                 <TableRow>
-                                    <TableCell colSpan={4} className="text-center h-24">
+                                    <TableCell colSpan={5} className="text-center h-24">
                                         Loading...
                                     </TableCell>
                                 </TableRow>
                             ) : vouchers.length === 0 ? (
                                 <TableRow>
-                                    <TableCell colSpan={4} className="text-center h-24 text-muted-foreground">
+                                    <TableCell colSpan={5} className="text-center h-24 text-muted-foreground">
                                         No vouchers found. Generate some!
                                     </TableCell>
                                 </TableRow>
@@ -214,8 +238,15 @@ export default function VouchersPage() {
                                         <TableCell className="font-mono text-base font-bold text-primary">
                                             {voucher.code}
                                         </TableCell>
-                                        <TableCell>{voucher.data_limit_mb > 0 ? `${voucher.data_limit_mb} MB` : "Unlimited"}</TableCell>
-                                        <TableCell>{voucher.time_limit_minutes > 0 ? `${voucher.time_limit_minutes} Min` : "Unlimited"}</TableCell>
+                                        <TableCell>
+                                            {getPlanName(voucher.plan_id)}
+                                        </TableCell>
+                                        <TableCell>
+                                            <Badge variant="outline">{voucher.device_limit || 1}</Badge>
+                                        </TableCell>
+                                        <TableCell>
+                                            {voucher.data_limit_mb > 0 ? `${voucher.data_limit_mb} MB` : "Uncapped"} / {voucher.time_limit_minutes > 0 ? `${Math.round(voucher.time_limit_minutes / 60)}h` : "Unlimited"}
+                                        </TableCell>
                                         <TableCell className="text-right">
                                             <Badge variant={voucher.is_active ? "default" : "secondary"}>
                                                 {voucher.is_active ? "Active" : "Used"}

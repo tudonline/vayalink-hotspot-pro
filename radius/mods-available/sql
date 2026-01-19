@@ -1,0 +1,17 @@
+sql {
+    driver = "rlm_sql_postgresql"
+    dialect = "postgresql"
+
+    # Connection info:
+    server = "db"
+    port = 5432
+    login = "postgres"
+    password = "postgres"
+    radius_db = "mzansilink"
+
+    # Default tables
+    # You might need to verify if these match standard schema defaults in the image
+    # For now we assume standard schema
+    read_clients = yes
+    client_table = "nas"
+}

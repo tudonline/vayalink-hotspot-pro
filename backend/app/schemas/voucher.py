@@ -11,6 +11,7 @@ class VoucherBase(BaseModel):
 
 class VoucherCreate(VoucherBase):
     count: int = 1 # Number of vouchers to generate
+    plan_id: Optional[UUID] = None
 
 class VoucherSchema(VoucherBase):
     id: UUID
@@ -18,6 +19,8 @@ class VoucherSchema(VoucherBase):
     is_active: int
     created_at: datetime
     expires_at: Optional[datetime] = None
+    device_limit: int = 1
+    plan_id: Optional[UUID] = None
     tenant_id: UUID
 
     class Config:

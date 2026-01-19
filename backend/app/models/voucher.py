@@ -23,5 +23,9 @@ class Voucher(Base):
     expires_at = Column(DateTime, nullable=True)
     
     tenant_id = Column(UUID(as_uuid=True), ForeignKey("tenants.id"), nullable=False)
+    plan_id = Column(UUID(as_uuid=True), ForeignKey("plans.id"), nullable=True)
+    
+    device_limit = Column(Integer, default=1)
     
     tenant = relationship("Tenant", backref="vouchers")
+    plan = relationship("Plan")

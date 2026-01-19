@@ -14,5 +14,22 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
 
+  radius:
+    build: ./radius
+    container_name: mzansilink_radius
+    command: [ "radiusd", "-f", "-l", "stdout", "-X" ]
+    restart: always
+    ports:
+      - "1812:1812/udp"
+      - "1813:1813/udp"
+    environment:
+      - DB_HOST=db
+      - DB_PORT=5432
+      - DB_USER=postgres
+      - DB_PASS=postgres
+      - DB_NAME=mzansilink
+    depends_on:
+      - db
+
 volumes:
   postgres_data:
