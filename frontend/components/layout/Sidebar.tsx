@@ -43,14 +43,14 @@ const sidebarItems = [
     },
 ];
 
-export function Sidebar() {
+export function SidebarContent({ className, onItemClick }: { className?: string, onItemClick?: () => void }) {
     const pathname = usePathname();
 
     return (
-        <div className="flex h-full flex-col border-r bg-card text-card-foreground">
+        <div className={cn("flex h-full flex-col bg-card text-card-foreground", className)}>
             <div className="flex h-14 items-center border-b px-4 lg:h-[60px] lg:px-6">
-                <Link href="/" className="flex items-center gap-2 font-semibold">
-                    <span className="">MzansiLink Pro</span>
+                <Link href="/" className="flex items-center gap-2 font-black italic">
+                    <img src="/logo-transparent.png" alt="VayaLink" className="h-8" />
                 </Link>
             </div>
             <div className="flex-1 overflow-auto py-2">
@@ -59,6 +59,7 @@ export function Sidebar() {
                         <Link
                             key={item.href}
                             href={item.disabled ? "#" : item.href}
+                            onClick={onItemClick}
                             className={cn(
                                 "flex items-center gap-3 rounded-lg px-3 py-2 transition-all hover:text-primary",
                                 pathname === item.href || (item.href !== "/dashboard" && pathname.startsWith(item.href))
@@ -87,5 +88,11 @@ export function Sidebar() {
                 </Button>
             </div>
         </div>
+    );
+}
+
+export function Sidebar() {
+    return (
+        <SidebarContent className="border-r" />
     );
 }

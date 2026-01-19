@@ -51,12 +51,12 @@ export default function PurchasePage() {
     return (
         <div className="min-h-screen bg-slate-50 p-4 md:p-8">
             <div className="max-w-4xl mx-auto space-y-8">
-                <div className="flex flex-col items-center text-center space-y-2">
-                    <div className="p-3 bg-blue-600 rounded-2xl shadow-lg">
-                        <Wifi className="h-8 w-8 text-white" />
-                    </div>
-                    <h1 className="text-3xl font-bold tracking-tight text-slate-900">Get Connected</h1>
-                    <p className="text-slate-500 max-w-md">Choose the plan that fits your needs. Fast, uncapped internet for everyone.</p>
+                <div className="flex flex-col items-center text-center space-y-4">
+                    <img src="/logo-transparent.png" alt="VayaLink Logo" className="w-32 h-auto drop-shadow-lg" />
+                    <h1 className="text-4xl font-black tracking-tight bg-gradient-to-r from-blue-600 to-emerald-500 bg-clip-text text-transparent">
+                        Choose Your Plan
+                    </h1>
+                    <p className="text-slate-500 max-w-md font-medium">Fast, uncapped, and reliable. Powered by VayaLink.</p>
                 </div>
 
                 {loading ? (

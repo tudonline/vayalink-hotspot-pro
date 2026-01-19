@@ -38,54 +38,53 @@ export default function PortalLoginPage() {
     return (
         <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center p-4">
             <div className="w-full max-w-sm space-y-8">
-                <div className="flex flex-col items-center text-center space-y-2">
-                    <div className="p-3 bg-blue-600 rounded-2xl shadow-lg shadow-blue-200">
-                        <Wifi className="h-8 w-8 text-white" />
-                    </div>
-                    <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-                        MzansiLink Hotspot
+                <div className="flex flex-col items-center text-center space-y-4">
+                    <img src="/logo-transparent.png" alt="VayaLink Logo" className="w-48 h-auto mb-2 drop-shadow-lg" />
+                    <h1 className="text-3xl font-black tracking-tight bg-gradient-to-r from-blue-600 to-emerald-500 bg-clip-text text-transparent">
+                        VayaLink Hotspot
                     </h1>
-                    <p className="text-sm text-slate-500">
-                        Enter your voucher code to access the internet
+                    <p className="text-sm text-slate-500 font-medium whitespace-nowrap">
+                        Fast Uncapped Internet Access
                     </p>
                 </div>
 
-                <Card className="border-none shadow-xl shadow-slate-200/50">
-                    <CardHeader>
-                        <CardTitle>Welcome</CardTitle>
+                <Card className="border-none shadow-2xl shadow-blue-100/50 rounded-3xl overflow-hidden">
+                    <div className="bg-gradient-to-r from-blue-600 to-blue-500 h-2 w-full" />
+                    <CardHeader className="pt-8">
+                        <CardTitle className="text-xl font-bold">Welcome Back</CardTitle>
                         <CardDescription>
-                            Please enter the code printed on your voucher.
+                            Enter your voucher code to start surfing.
                         </CardDescription>
                     </CardHeader>
                     <form onSubmit={handleLogin}>
-                        <CardContent className="space-y-4">
+                        <CardContent className="space-y-6">
                             <div className="space-y-2">
                                 <Input
                                     id="code"
                                     placeholder="e.g. AB12-CD34"
                                     value={code}
                                     onChange={(e) => setCode(e.target.value.toUpperCase())}
-                                    className="text-center text-lg font-bold tracking-widest uppercase h-12"
+                                    className="text-center text-xl font-black tracking-[0.2em] uppercase h-14 border-2 focus-visible:ring-blue-500 rounded-2xl"
                                     maxLength={10}
                                     required
                                     disabled={isLoading}
                                 />
                             </div>
                             {error && (
-                                <p className="text-sm font-medium text-destructive text-center">
+                                <p className="text-sm font-semibold text-destructive text-center bg-red-50 p-2 rounded-lg">
                                     {error}
                                 </p>
                             )}
                         </CardContent>
-                        <CardFooter>
+                        <CardFooter className="pb-8">
                             <Button
                                 type="submit"
-                                className="w-full h-12 text-lg font-semibold bg-blue-600 hover:bg-blue-700 transition-all"
+                                className="w-full h-14 text-lg font-black bg-blue-600 hover:bg-blue-700 shadow-lg shadow-blue-200 rounded-2xl transition-all active:scale-95"
                                 disabled={isLoading}
                             >
                                 {isLoading ? (
                                     <>
-                                        <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+                                        <Loader2 className="mr-2 h-6 w-6 animate-spin" />
                                         Connecting...
                                     </>
                                 ) : (
@@ -96,12 +95,12 @@ export default function PortalLoginPage() {
                     </form>
                 </Card>
 
-                <div className="text-center text-xs text-slate-400 space-y-4">
-                    <Link href="/portal/upgrade" className="text-blue-600 hover:underline font-medium block">
-                        Already have a voucher? Add more devices
+                <div className="text-center text-xs text-slate-400 space-y-6">
+                    <Link href="/portal/upgrade" className="text-blue-600 hover:underline font-bold text-sm block">
+                        Need more devices? Upgrade here
                     </Link>
-                    <div className="border-t pt-4">
-                        <p>© 2026 MzansiLink Solutions. All rights reserved.</p>
+                    <div className="border-t border-slate-200 pt-6">
+                        <p className="font-medium">© 2026 VayaLink Solutions. All rights reserved.</p>
                         <div className="mt-2 flex justify-center space-x-4">
                             <a href="#" className="hover:text-slate-600 underline">Terms</a>
                             <a href="#" className="hover:text-slate-600 underline">Privacy</a>

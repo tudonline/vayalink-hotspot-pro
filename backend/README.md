@@ -1,4 +1,4 @@
-# MzansiLink Hotspot Pro - Backend
+# VayaLink Hotspot Pro - Backend
 
 FastAPI application for managing Hotspots, Tenants, and Vouchers.
 

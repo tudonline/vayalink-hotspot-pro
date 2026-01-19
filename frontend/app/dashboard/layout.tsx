@@ -1,4 +1,5 @@
 import { Sidebar } from "@/components/layout/Sidebar";
+import { MobileNav } from "@/components/layout/MobileNav";
 
 export default function DashboardLayout({
     children,
@@ -11,7 +12,7 @@ export default function DashboardLayout({
                 <Sidebar />
             </div>
             <div className="flex flex-col">
-                {/* Mobile Header could go here */}
+                <MobileNav />
                 <main className="flex flex-1 flex-col gap-4 p-4 lg:gap-6 lg:p-6">
                     {children}
                 </main>

@@ -2,7 +2,7 @@ from pydantic_settings import BaseSettings
 from typing import Optional
 
 class Settings(BaseSettings):
-    PROJECT_NAME: str = "MzansiLink Hotspot Pro"
+    PROJECT_NAME: str = "VayaLink"
     API_V1_STR: str = "/api/v1"
     
     # Database

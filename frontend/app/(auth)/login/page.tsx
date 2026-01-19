@@ -51,11 +51,14 @@ export default function LoginPage() {
     };
 
     return (
-        <div className="flex min-h-screen items-center justify-center bg-gray-50/50 dark:bg-gray-900/50 p-4">
+        <div className="flex min-h-screen flex-col items-center justify-center bg-gray-50/50 dark:bg-gray-900/50 p-4">
+            <Link href="/" className="mb-8">
+                <img src="/logo-transparent.png" alt="VayaLink Logo" className="w-48 drop-shadow-lg" />
+            </Link>
             <Card className="w-full max-w-md">
                 <CardHeader className="space-y-1">
-                    <CardTitle className="text-2xl font-bold text-center">
-                        MzansiLink Hotspot Pro
+                    <CardTitle className="text-2xl font-black text-center bg-gradient-to-r from-blue-600 to-emerald-500 bg-clip-text text-transparent">
+                        VayaLink Admin
                     </CardTitle>
                     <CardDescription className="text-center">
                         Enter your email and password to access your dashboard

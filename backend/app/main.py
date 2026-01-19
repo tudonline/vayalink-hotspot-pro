@@ -8,7 +8,7 @@ app = FastAPI(
 
 @app.get("/")
 def read_root():
-    return {"message": "Welcome to MzansiLink Hotspot Pro API"}
+    return {"message": "Welcome to VayaLink Hotspot Pro API"}
 
 from app.middleware.tenant import TenantMiddleware
 from app.core.middleware import setup_cors

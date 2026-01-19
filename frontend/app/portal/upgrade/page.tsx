@@ -65,14 +65,14 @@ export default function UpgradeVoucherPage() {
     return (
         <div className="min-h-screen bg-slate-50 p-4 md:p-8 flex items-center justify-center">
             <div className="w-full max-w-md space-y-6">
-                <div className="flex flex-col items-center text-center space-y-2">
-                    <Link href="/portal/login" className="mb-4">
-                        <div className="p-2 bg-blue-600 rounded-xl shadow-lg">
-                            <Wifi className="h-6 w-6 text-white" />
-                        </div>
+                <div className="flex flex-col items-center text-center space-y-4">
+                    <Link href="/portal/login">
+                        <img src="/logo-transparent.png" alt="VayaLink" className="w-24 h-auto drop-shadow-md hover:scale-105 transition-transform" />
                     </Link>
-                    <h1 className="text-2xl font-bold tracking-tight text-slate-900">Upgrade Voucher</h1>
-                    <p className="text-sm text-slate-500">Add more devices to your active connection</p>
+                    <h1 className="text-3xl font-black bg-gradient-to-r from-blue-600 to-emerald-500 bg-clip-text text-transparent">
+                        VayaLink Upgrade
+                    </h1>
+                    <p className="text-sm text-slate-500 font-medium">Add more devices to your active connection</p>
                 </div>
 
                 {!voucher ? (
@@ -133,7 +133,7 @@ export default function UpgradeVoucherPage() {
                         <CardFooter className="flex-col gap-3">
                             <Button
                                 onClick={handleAddDevice}
-                                className="w-full h-12 text-lg font-bold bg-green-600 hover:bg-green-700 shadow-lg shadow-green-100"
+                                className="w-full h-12 text-lg font-bold bg-emerald-600 hover:bg-emerald-700 shadow-lg shadow-emerald-100"
                                 disabled={upgrading}
                             >
                                 {upgrading ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : "Pay R20 Now"}

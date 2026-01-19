@@ -3,7 +3,7 @@ version: '3.8'
 services:
   db:
     image: postgres:15-alpine
-    container_name: mzansilink_db
+    container_name: vayalink_db
     restart: always
     environment:
       - POSTGRES_USER=postgres
@@ -16,7 +16,7 @@ services:
 
   radius:
     build: ./radius
-    container_name: mzansilink_radius
+    container_name: vayalink_radius
     command: [ "radiusd", "-f", "-l", "stdout", "-X" ]
     restart: always
     ports:

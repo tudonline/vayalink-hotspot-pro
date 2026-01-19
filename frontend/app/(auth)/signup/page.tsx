@@ -56,7 +56,7 @@ export default function SignupPage() {
                         Create an Account
                     </CardTitle>
                     <CardDescription className="text-center">
-                        Join MzansiLink Hotspot Pro today
+                        Join VayaLink Hotspot Pro today
                     </CardDescription>
                 </CardHeader>
                 <CardContent>
